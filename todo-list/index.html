@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="todo-app">
+            <h2 class="app-title">
+                <i class="fas fa-clipboard-list"></i> To-Do List
+            </h2>
+
+            <div class="task-input-container">
+                <input type="text" id="taskInput" placeholder="Add your new task...">
+                <button id="addTaskBtn">Add</button>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <!-- Tasks will be added here dynamically -->
+            </div>
+
+            <div class="footer-controls">
+                <span id="pendingTasks">0 pending tasks</span>
+                <button id="clearAllBtn">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>

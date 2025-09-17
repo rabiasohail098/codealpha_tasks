@@ -1,0 +1,390 @@
+/* Import Poppins Font & Font Awesome */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6a0572 0%, #3e0766 100%); /* Deep purple gradient */
+    color: #f8f8f8;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Container for the whole app */
+.container {
+    background: rgba(255, 255, 255, 0.08); /* Semi-transparent white */
+    backdrop-filter: blur(15px); /* Glassmorphism effect */
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 100%;
+    animation: fadeIn 1s ease-out forwards;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background animation for container (subtle glow) */
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(170, 0, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+    transform: rotate(45deg);
+    animation: rotateGradient 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rotateGradient {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* App Title */
+.app-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b); /* Warm gradient for title */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255, 126, 95, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.app-title i {
+    font-size: 2rem;
+    color: #feb47b;
+}
+
+/* Task Input Section */
+.task-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+    animation: slideInLeft 0.8s ease-out forwards;
+    animation-delay: 0.2s; /* Delay for staggered animation */
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.task-input-container input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #f8f8f8;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.task-input-container input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.task-input-container input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(255, 126, 95, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.task-input-container button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); /* Bright button gradient */
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+}
+
+.task-input-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 117, 252, 0.5);
+}
+
+.task-input-container button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(37, 117, 252, 0.2);
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 15px;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    transform: translateX(0); /* For slide-in effect */
+}
+
+.task-item.added { /* Animation for new tasks */
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.task-item.removed { /* Animation for deleted tasks */
+    animation: slideOutLeft 0.5s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+    from { opacity: 1; transform: translateX(0); height: auto; padding: 15px; margin-bottom: 12px;}
+    to { opacity: 0; transform: translateX(-100%); height: 0; padding: 0; margin-bottom: 0; border: none;}
+}
+
+.task-item.completed {
+    background: rgba(255, 255, 255, 0.05); /* Lighter background for completed tasks */
+    opacity: 0.7;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.task-item input[type="checkbox"] {
+    min-width: 20px; /* Fixed width for checkbox */
+    min-height: 20px; /* Fixed height for checkbox */
+    margin-right: 15px;
+    cursor: pointer;
+    appearance: none; /* Hide default checkbox */
+    border: 2px solid #feb47b; /* Custom checkbox border */
+    border-radius: 5px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.task-item input[type="checkbox"]:checked {
+    background-color: #feb47b; /* Custom checkbox background when checked */
+    border-color: #feb47b;
+}
+
+.task-item input[type="checkbox"]:checked::after {
+    content: '\f00c'; /* Font Awesome check icon */
+    font-family: "Font Awesome 5 Free"; /* Use Font Awesome font */
+    font-weight: 900;
+    color: #3e0766; /* Dark color for checkmark */
+    font-size: 14px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.task-item .task-text {
+    flex-grow: 1;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #f8f8f8;
+    word-break: break-word; /* Long words break */
+    transition: all 0.3s ease;
+}
+
+.task-item .task-text.editing {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #feb47b;
+}
+
+.task-item .task-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 15px;
+}
+
+.task-item .task-actions button {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.task-item .task-actions button:hover {
+    color: #feb47b;
+    transform: scale(1.1);
+}
+
+.task-item .task-actions button.delete-btn:hover {
+    color: #ff4d4d; /* Red for delete */
+}
+
+/* Footer Controls */
+.footer-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideInUp 0.8s ease-out forwards;
+    animation-delay: 0.4s; /* Staggered animation */
+}
+
+.footer-controls span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-controls button {
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.footer-controls button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: #fff;
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Empty State Message */
+.empty-list-message {
+    text-align: center;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+    animation-delay: 0.6s;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+        border-radius: 18px;
+    }
+
+    .app-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .app-title i {
+        font-size: 1.6rem;
+    }
+
+    .task-input-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 1.5rem;
+    }
+
+    .task-input-container button {
+        width: 100%;
+    }
+
+    .task-item {
+        padding: 12px;
+        flex-wrap: wrap; /* Allow items to wrap */
+    }
+
+    .task-item input[type="checkbox"] {
+        margin-right: 10px;
+    }
+
+    .task-item .task-text {
+        font-size: 1rem;
+        margin-bottom: 10px; /* Space between text and actions on wrap */
+        width: calc(100% - 35px); /* Adjust width considering checkbox */
+    }
+
+    .task-item .task-actions {
+        width: 100%; /* Take full width on wrap */
+        justify-content: flex-end; /* Push buttons to right */
+        margin-left: 0;
+    }
+
+    .footer-controls {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 1rem;
+        border-radius: 15px;
+    }
+
+    .app-title {
+        font-size: 1.6rem;
+    }
+    .app-title i {
+        font-size: 1.4rem;
+    }
+
+    .task-input-container input[type="text"],
+    .task-input-container button {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+
+    .task-item .task-text {
+        font-size: 0.95rem;
+    }
+
+    .task-item .task-actions button {
+        font-size: 1rem;
+    }
+}
